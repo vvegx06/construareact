@@ -1,13 +1,14 @@
 import { Outlet } from 'react-router-dom'
 import { Link, useLocation } from 'react-router-dom'
 import { useState } from 'react'
+import { LayoutDashboard, CalendarDays, Phone, LogOut, Menu, HardHat } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import ChatbotWidget from '../components/public/Chatbot'
 
 const menuLinks = [
-  { to: '/cliente/dashboard', label: 'Mi Panel', icon: 'M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z' },
-  { to: '/cliente/citas', label: 'Mis Citas', icon: 'M3 4h18v4H3zm0 6h18v10H3z' },
-  { to: '/cliente/contacto', label: 'Contacto', icon: 'M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z' },
+  { to: '/cliente/dashboard', label: 'Mi Panel', icon: LayoutDashboard },
+  { to: '/cliente/citas', label: 'Mis Citas', icon: CalendarDays },
+  { to: '/cliente/contacto', label: 'Contacto', icon: Phone },
 ]
 
 export default function ClienteLayout() {
@@ -19,7 +20,9 @@ export default function ClienteLayout() {
     <div className="min-h-screen bg-surface">
       <nav className="bg-surface border-b border-border h-16 px-4 lg:px-8 flex items-center justify-between fixed top-0 left-0 right-0 z-50">
         <div className="flex items-center gap-2.5 font-heading font-extrabold text-lg text-primary tracking-tight">
-          <div className="w-8 h-8 bg-primary text-white rounded-sm flex items-center justify-center text-xs font-bold">CS</div>
+          <div className="w-8 h-8 bg-primary rounded-sm flex items-center justify-center">
+            <HardHat size={16} color="white" />
+          </div>
           <span>Construa S.A.</span>
         </div>
 
@@ -31,13 +34,13 @@ export default function ClienteLayout() {
               onClick={() => setMenuOpen(false)}
               className={`px-5 py-3 text-sm flex items-center gap-3 border-b border-border-light lg:border-b-0 lg:rounded-sm transition-all ${location.pathname === link.to ? 'bg-primary/5 text-primary font-semibold border-l-3 border-primary' : 'text-text-secondary hover:bg-surface-hover hover:text-text'}`}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d={link.icon} /></svg>
+              <link.icon size={18} />
               {link.label}
             </Link>
           ))}
           <div className="mt-auto border-t border-border pt-2 lg:hidden">
             <button onClick={logout} className="px-5 py-3 text-sm text-text-muted flex items-center gap-3 w-full hover:bg-surface-hover">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <LogOut size={18} />
               Cerrar Sesión
             </button>
           </div>
@@ -49,7 +52,7 @@ export default function ClienteLayout() {
         </div>
 
         <button onClick={() => setMenuOpen(!menuOpen)} className="lg:hidden bg-surface border border-border rounded-sm w-9 h-9 flex items-center justify-center text-text">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <Menu size={18} />
         </button>
       </nav>
 

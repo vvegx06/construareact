@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
+import { MessageCircle, Bot } from 'lucide-react'
 import MOCK_DATA from '../../data/mockData'
 
 const QUICK_ACTIONS = {
@@ -157,7 +158,7 @@ export default function ChatbotWidget({ portal = 'public' }) {
         {isOpen ? (
           <span className="text-xl">&times;</span>
         ) : (
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          <MessageCircle size={20} />
         )}
       </button>
 
@@ -165,7 +166,7 @@ export default function ChatbotWidget({ portal = 'public' }) {
         <div className="fixed bottom-20 right-6 z-[999] w-[360px] max-w-[calc(100vw-2rem)] h-[480px] bg-surface border border-border rounded-xl shadow-xl flex flex-col animate-fade-in-up overflow-hidden">
           <div className="px-5 py-4 bg-primary text-white flex items-center gap-2.5">
             <div className="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2a4 4 0 014 4v2a4 4 0 01-8 0V6a4 4 0 014-4z"/><path d="M6 14h.01"/><path d="M18 14h.01"/></svg>
+              <Bot size={18} />
             </div>
             <div>
               <h4 className="font-heading text-sm font-bold">Asistente Construa</h4>

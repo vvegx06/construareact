@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { Check, User, Briefcase, HardHat } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 
 export default function Login() {
@@ -27,7 +28,9 @@ export default function Login() {
       <div className="flex-1 bg-gradient-to-br from-text to-slate-800 flex items-center justify-center text-white p-10">
         <div className="max-w-[360px] animate-fade-in-up">
           <div className="flex items-center gap-2.5 mb-6">
-            <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center font-heading font-extrabold text-lg">CS</div>
+            <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+              <HardHat size={24} color="white" />
+            </div>
           </div>
           <h1 className="font-heading text-3xl font-extrabold mb-3">Construa S.A.</h1>
           <p className="opacity-60 mb-7 leading-relaxed text-sm">Acceda al sistema para gestionar proyectos, citas, inventario y más.</p>
@@ -35,7 +38,7 @@ export default function Login() {
             {['Gestión completa de proyectos y citas', 'Comunicación directa con el equipo', 'Acceso seguro y en tiempo real'].map(t => (
               <div key={t} className="flex items-center gap-3 text-white/70 text-sm">
                 <div className="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2"><path d="M9 11l3 3L22 4"/></svg>
+                  <Check size={16} color="white" />
                 </div>
                 {t}
               </div>
@@ -58,13 +61,14 @@ export default function Login() {
               >
                 {tipo === t && (
                   <div className="absolute top-3 right-3 w-5 h-5 bg-primary rounded-full flex items-center justify-center">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    <Check size={12} color="white" strokeWidth={3} />
                   </div>
                 )}
                 <div className={`w-14 h-14 mx-auto mb-3.5 rounded-full flex items-center justify-center ${tipo === t ? 'bg-primary' : 'bg-primary-light'}`}>
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={tipo === t ? 'white' : '#B91C1C'} strokeWidth="2">
-                    {t === 'cliente' ? <><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></> : <><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></>}
-                  </svg>
+                  {t === 'cliente'
+                    ? <User size={24} color={tipo === t ? 'white' : '#B91C1C'} />
+                    : <Briefcase size={24} color={tipo === t ? 'white' : '#B91C1C'} />
+                  }
                 </div>
                 <h3 className="font-heading text-base font-bold capitalize">{t}</h3>
               </button>

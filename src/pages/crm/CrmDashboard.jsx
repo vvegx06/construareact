@@ -1,3 +1,4 @@
+import { Building2, CheckCircle2, Users, Wrench } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 
 function getBadgeClass(estado) {
@@ -37,7 +38,7 @@ export default function CrmDashboard() {
         <div className="stat-card">
           <div className="flex justify-between items-center mb-3">
             <div className="w-10 h-10 bg-danger-bg rounded flex items-center justify-center">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC2626" strokeWidth="2"><path d="M2 20h20M4 20V8l8-6 8 6v12M9 20v-6h6v6"/></svg>
+              <Building2 size={20} color="#DC2626" />
             </div>
           </div>
           <div className="font-heading text-2xl font-extrabold text-text">{proyectos.length}</div>
@@ -46,7 +47,7 @@ export default function CrmDashboard() {
         <div className="stat-card">
           <div className="flex justify-between items-center mb-3">
             <div className="w-10 h-10 bg-success-bg rounded flex items-center justify-center">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" strokeWidth="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14M22 4l-10 10.01-3-2.99"/></svg>
+              <CheckCircle2 size={20} color="#059669" />
             </div>
           </div>
           <div className="font-heading text-2xl font-extrabold text-text">{proyectosActivos.length}</div>
@@ -55,7 +56,7 @@ export default function CrmDashboard() {
         <div className="stat-card">
           <div className="flex justify-between items-center mb-3">
             <div className="w-10 h-10 bg-warning-bg rounded flex items-center justify-center">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D97706" strokeWidth="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              <Users size={20} color="#D97706" />
             </div>
           </div>
           <div className="font-heading text-2xl font-extrabold text-text">{data.empleados.length}</div>
@@ -64,7 +65,7 @@ export default function CrmDashboard() {
         <div className="stat-card">
           <div className="flex justify-between items-center mb-3">
             <div className="w-10 h-10 bg-info-bg rounded flex items-center justify-center">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9B9B9B" strokeWidth="2"><rect x="1" y="6" width="18" height="12" rx="2"/><path d="M23 10H19a2 2 0 00-2 2v0a2 2 0 002 2h4v-4z"/></svg>
+              <Wrench size={20} color="#9B9B9B" />
             </div>
           </div>
           <div className="font-heading text-2xl font-extrabold text-text">{data.maquinaria.length}</div>

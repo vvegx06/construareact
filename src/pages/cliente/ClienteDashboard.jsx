@@ -1,3 +1,4 @@
+import { CheckCircle2, Building2, FileText } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useData } from '../../context/DataContext'
 
@@ -31,7 +32,7 @@ export default function ClienteDashboard() {
           <div className="stat-card">
             <div className="flex justify-between items-center mb-3">
               <div className="w-10 h-10 bg-success-bg rounded flex items-center justify-center">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" strokeWidth="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                <CheckCircle2 size={20} color="#059669" />
               </div>
             </div>
             <div className="font-heading text-2xl font-extrabold">{citasActivas.length}</div>
@@ -40,7 +41,7 @@ export default function ClienteDashboard() {
           <div className="stat-card">
             <div className="flex justify-between items-center mb-3">
               <div className="w-10 h-10 bg-info-bg rounded flex items-center justify-center">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9B9B9B" strokeWidth="2"><path d="M2 20h20M4 20V8l8-6 8 6v12M9 20v-6h6v6"/></svg>
+                <Building2 size={20} color="#9B9B9B" />
               </div>
             </div>
             <div className="font-heading text-2xl font-extrabold">{proyectos.length}</div>
@@ -49,7 +50,7 @@ export default function ClienteDashboard() {
           <div className="stat-card">
             <div className="flex justify-between items-center mb-3">
               <div className="w-10 h-10 bg-warning-bg rounded flex items-center justify-center">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D97706" strokeWidth="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg>
+                <FileText size={20} color="#D97706" />
               </div>
             </div>
             <div className="font-heading text-2xl font-extrabold">2</div>

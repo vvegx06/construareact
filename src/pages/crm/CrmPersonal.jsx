@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Search } from 'lucide-react'
 import { useData } from '../../context/DataContext'
 
 export default function CrmPersonal() {
@@ -19,7 +20,7 @@ export default function CrmPersonal() {
           <h2 className="font-heading text-sm font-bold">Personal ({empleados.length})</h2>
           <div className="flex gap-2 items-center">
             <div className="flex items-center gap-2 px-3 py-1.5 border border-border rounded-sm bg-surface-alt">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <Search size={14} />
               <input type="text" value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar..." className="border-none outline-none text-sm bg-transparent w-40 text-text" />
             </div>
             <select value={filtroDepto} onChange={e => setFiltroDepto(e.target.value)} className="px-3 py-1.5 border border-border rounded-sm text-sm bg-surface text-text-secondary cursor-pointer">
